@@ -9,6 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class TaskStatusCountDTO {
     private String status;
-    private Long totalTasks;
+    private Integer totalTasks;
 
 }

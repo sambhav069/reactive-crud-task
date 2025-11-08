@@ -19,8 +19,6 @@ public interface TaskRepo
 
     Flux<TaskModel> findByTitleContaining(String title);
 
-    @Query("SELECT status, COUNT(*) AS totalTasks " +
-            "FROM tasks WHERE status = :status GROUP BY status")
-    Mono<TaskStatusCountDTO> countTasksByStatus(@Param("status") String status);
-
+    @Query(value = "SELECT status AS status, COUNT(*) AS totalTasks FROM tasks WHERE status = :status GROUP BY status")
+    Mono<TaskStatusCountDTO> countTasksByStatus(String status);
 }
